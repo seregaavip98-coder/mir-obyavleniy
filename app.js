@@ -17,7 +17,9 @@
     const { data } = await db.auth.getSession(); user = data.session?.user || null;
     if (user) {
       const p = await db.from('profiles').select('display_name,is_admin').eq('id', user.id).maybeSingle();
-      isAdmin = !!p.data?.is_admin;
+      console.log('Профиль администратора:', p.data, p.error);
+isAdmin = p.data?.is_admin === true;
+console.log('Права администратора:', isAdmin);
       const f = await db.from('favorites').select('listing_id').eq('user_id', user.id);
       favorites = new Set((f.data || []).map(x=>x.listing_id));
     } else { isAdmin = false; favorites = new Set(); }
