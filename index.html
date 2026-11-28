@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a35" />
+  <meta name="description" content="МИР ОБЪЯВЛЕНИЙ — товары, автомобили, услуги, работа и недвижимость по всей России." />
+  <title>МИР ОБЪЯВЛЕНИЙ — Всё найдётся</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="МИР ОБЪЯВЛЕНИЙ — главная"><span class="brand-mark">М</span><span class="brand-name">МИР <b>ОБЪЯВЛЕНИЙ</b><small>ВСЁ НАЙДЁТСЯ</small></span></a>
+    <nav class="desktop-nav"><a href="#home">Главная</a><a href="#catalog">Категории</a><a href="#pricing">Тарифы</a></nav>
+    <div class="top-actions"><button class="btn btn-light" id="loginBtn">Войти</button><button class="btn btn-primary" id="postTopBtn">＋ Разместить</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> ОБЪЯВЛЕНИЯ СО ВСЕЙ РОССИИ</div>
+        <h1>Нужное находится.<br><em>Возможности открываются.</em></h1>
+        <p>Покупайте, продавайте, находите работу и мастеров — в одном месте.</p>
+        <div class="searchbar"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Что ищем? Например, Toyota или работа" /><button id="searchBtn" class="btn btn-primary">Найти</button></div>
+        <div class="hero-tags"><span>Популярное:</span><button data-search="автомобиль">Автомобили</button><button data-search="телефон">Телефоны</button><button data-search="работа">Работа</button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card art-card-main"><div class="art-spark">✦</div><div class="art-emoji">🚙</div><b>Найди своё</b><small>Тысячи возможностей</small></div><div class="float-chip chip-a">🏡 Недвижимость</div><div class="float-chip chip-b">💼 Работа рядом</div><div class="float-chip chip-c">🛠 Услуги мастеров</div></div>
+    </section>
+
+    <section class="trust-row"><div><b>01</b><span>Понятный поиск</span></div><div><b>02</b><span>Объявления по регионам</span></div><div><b>03</b><span>Связь напрямую</span></div><div><b>04</b><span>Бесплатный старт</span></div></section>
+
+    <section class="section" id="catalog"><div class="section-heading"><div><div class="eyebrow dark">НАЧНИТЕ С КАТЕГОРИИ</div><h2>Что вы ищете?</h2></div><span class="section-note">Выберите направление</span></div>
+      <div class="category-grid">
+        <button class="category-card cat-blue" data-category="Автомобили"><span class="cat-icon">🚘</span><b>Автомобили</b><small>Транспорт и запчасти</small><span class="cat-arrow">↗</span></button>
+        <button class="category-card cat-orange" data-category="Товары"><span class="cat-icon">📦</span><b>Товары и вещи</b><small>Покупка и продажа</small><span class="cat-arrow">↗</span></button>
+        <button class="category-card cat-green" data-category="Услуги"><span class="cat-icon">🧰</span><b>Услуги</b><small>Мастера и специалисты</small><span class="cat-arrow">↗</span></button>
+        <button class="category-card cat-purple" data-category="Работа"><span class="cat-icon">💼</span><b>Работа</b><small>Вакансии и резюме</small><span class="cat-arrow">↗</span></button>
+        <button class="category-card cat-pink" data-category="Недвижимость"><span class="cat-icon">🏠</span><b>Недвижимость</b><small>Аренда и продажа</small><span class="cat-arrow">↗</span></button>
+        <button class="category-card cat-yellow" data-category="Животные"><span class="cat-icon">🐾</span><b>Животные</b><small>Питомцы и товары</small><span class="cat-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="section listings-section" id="listings"><div class="section-heading"><div><div class="eyebrow dark">СВЕЖИЕ ПРЕДЛОЖЕНИЯ</div><h2 id="listingTitle">Последние объявления</h2></div><button class="text-button" id="resetFilters">Сбросить фильтры ↗</button></div>
+      <div class="filters"><select id="categoryFilter"><option value="">Все категории</option><option>Автомобили</option><option>Товары</option><option>Услуги</option><option>Работа</option><option>Недвижимость</option><option>Животные</option><option>Другое</option></select><input id="cityFilter" placeholder="Город или регион" /><select id="sortFilter"><option value="new">Сначала новые</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option></select><button class="btn btn-dark" id="applyFilters">Показать</button></div>
+      <div id="listingGrid" class="listing-grid"><div class="empty-state"><div class="empty-icon">✦</div><b>Здесь появятся объявления</b><p>Подключите базу данных и разместите первое предложение.</p></div></div>
+    </section>
+
+    <section class="publish-banner"><div><div class="eyebrow">ВАШЕ ПРЕДЛОЖЕНИЕ УВИДЯТ ПОКУПАТЕЛИ</div><h2>Есть что предложить?<br>Расскажите об этом миру.</h2><p>Начните с бесплатного объявления. Продвижение можно будет подключить отдельно.</p><button class="btn btn-white" id="postBannerBtn">Разместить объявление <span>↗</span></button></div><div class="banner-symbol">М<span>+</span></div></section>
+
+    <section class="section pricing" id="pricing"><div class="section-heading"><div><div class="eyebrow dark">ПОНЯТНЫЕ УСЛОВИЯ</div><h2>Начните бесплатно</h2></div><span class="section-note">Платное продвижение — следующий этап</span></div><div class="price-grid"><article class="price-card"><div class="price-label">СТАРТ</div><h3>Бесплатно</h3><div class="price">0 ₽</div><p>Чтобы попробовать площадку и найти покупателя.</p><ul><li>Публикация объявлений</li><li>Фотографии и описание</li><li>Поиск по регионам</li><li>Личный кабинет</li></ul><button class="btn btn-outline full" id="freePlanBtn">Начать бесплатно</button></article><article class="price-card price-featured"><div class="popular-label">ПЛАНИРУЕТСЯ</div><div class="price-label">БОЛЬШЕ ВНИМАНИЯ</div><h3>Продвижение</h3><div class="price">от 99 ₽<small> / за размещение</small></div><p>Для тех, кто хочет выделить своё предложение.</p><ul><li>Поднятие в поиске</li><li>Выделение объявления</li><li>VIP-размещение</li><li>Статистика просмотров</li></ul><button class="btn btn-primary full" id="paidPlanBtn">Скоро будет доступно</button></article></div><p class="fine-print">Важно: на первом запуске оплата онлайн не подключена. Платные услуги будут включены после выбора платёжного провайдера и настройки юридически корректного приёма платежей.</p></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">М</span><span class="brand-name">МИР <b>ОБЪЯВЛЕНИЙ</b><small>ВСЁ НАЙДЁТСЯ</small></span></a><span>© <span id="year"></span> МИР ОБЪЯВЛЕНИЙ</span><span>Площадка объявлений по всей России</span></footer>
+
+  <nav class="mobile-nav"><a href="#home"><span>⌂</span>Главная</a><a href="#catalog"><span>▦</span>Категории</a><button id="mobilePost"><span>＋</span>Подать</button><button id="favoritesBtn"><span>♡</span>Избранное</button><button id="mobileAccount"><span>♙</span>Профиль</button></nav>
+
+  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-shell" id="authForm"><button class="modal-close" aria-label="Закрыть">×</button><div class="eyebrow dark">ЛИЧНЫЙ КАБИНЕТ</div><h2 id="authTitle">Войти или зарегистрироваться</h2><p class="modal-sub">Укажите электронную почту. Мы отправим ссылку для входа.</p><label>Электронная почта<input id="authEmail" type="email" placeholder="name@example.com" required /></label><button class="btn btn-primary full" id="authSubmit" type="submit">Получить ссылку для входа</button><p class="form-message" id="authMessage"></p></form></dialog>
+
+  <dialog id="postDialog" class="modal"><form class="modal-shell" id="postForm"><button type="button" class="modal-close" data-close="postDialog">×</button><div class="eyebrow dark">НОВОЕ ПРЕДЛОЖЕНИЕ</div><h2>Разместить объявление</h2><p class="modal-sub">После отправки объявление поступит на проверку модератору.</p>
+    <label>Заголовок<input id="postTitle" maxlength="90" required placeholder="Например, продаю автомобиль" /></label>
+    <div class="form-two"><label>Категория<select id="postCategory" required><option value="">Выберите</option><option>Автомобили</option><option>Товары</option><option>Услуги</option><option>Работа</option><option>Недвижимость</option><option>Животные</option><option>Другое</option></select></label><label>Цена, ₽<input id="postPrice" type="number" min="0" step="1" placeholder="0 — бесплатно" /></label></div>
+    <label>Город / регион<input id="postCity" required placeholder="Например, Нижний Новгород" /></label>
+    <label>Описание<textarea id="postDescription" rows="4" maxlength="3000" required placeholder="Расскажите подробнее о предложении"></textarea></label>
+    <label>Фотографии <span class="optional">до 5 изображений, JPG/PNG</span><input id="postImages" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+    <div class="form-two"><label>Ваше имя<input id="postContactName" required placeholder="Как к вам обращаться" /></label><label>Телефон<input id="postPhone" type="tel" placeholder="+7 900 000-00-00" /></label></div>
+    <label>Telegram (необязательно)<input id="postTelegram" placeholder="@username" /></label>
+    <button class="btn btn-primary full" type="submit" id="publishBtn">Отправить на модерацию</button><p class="form-message" id="postMessage"></p>
+  </form></dialog>
+
+  <dialog id="detailDialog" class="modal"><div class="modal-shell detail-shell"><button class="modal-close" data-close="detailDialog">×</button><div id="detailContent"></div></div></dialog>
+  <dialog id="accountDialog" class="modal"><div class="modal-shell"><button class="modal-close" data-close="accountDialog">×</button><div class="eyebrow dark">ВАШ ПРОФИЛЬ</div><h2>Личный кабинет</h2><div id="accountContent"></div></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
