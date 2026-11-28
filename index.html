@@ -81,7 +81,7 @@
 </dialog>
 
   <dialog id="postDialog" class="modal"><form class="modal-shell" id="postForm"><button type="button" class="modal-close" data-close="postDialog">×</button><div class="eyebrow dark">НОВОЕ ПРЕДЛОЖЕНИЕ</div><h2>Разместить объявление</h2><p class="modal-sub">После отправки объявление поступит на проверку модератору.</p>
-    <label>Заголовок<input id="postTitle" maxlength="90" required placeholder="Например, продаю автомобиль" /></label>
+    <label>Заголовок<input id="postTitle" type="text" minlength="5" maxlength="90" required placeholder="Например, продаю автомобиль" /></label>
     <div class="form-two"><label>Категория<select id="postCategory" required><option value="">Выберите</option><option>Автомобили</option><option>Товары</option><option>Услуги</option><option>Работа</option><option>Недвижимость</option><option>Животные</option><option>Другое</option></select></label><label>Цена, ₽<input id="postPrice" type="number" min="0" step="1" placeholder="0 — бесплатно" /></label></div>
     <label>Город / регион<input id="postCity" required placeholder="Например, Нижний Новгород" /></label>
     <label>Описание<textarea id="postDescription" rows="4" maxlength="3000" required placeholder="Расскажите подробнее о предложении"></textarea></label>
