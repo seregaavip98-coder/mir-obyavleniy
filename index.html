@@ -56,7 +56,29 @@
 
   <nav class="mobile-nav"><a href="#home"><span>⌂</span>Главная</a><a href="#catalog"><span>▦</span>Категории</a><button id="mobilePost"><span>＋</span>Подать</button><button id="favoritesBtn"><span>♡</span>Избранное</button><button id="mobileAccount"><span>♙</span>Профиль</button></nav>
 
-  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-shell" id="authForm"><button class="modal-close" aria-label="Закрыть">×</button><div class="eyebrow dark">ЛИЧНЫЙ КАБИНЕТ</div><h2 id="authTitle">Войти или зарегистрироваться</h2><p class="modal-sub">Укажите электронную почту. Мы отправим ссылку для входа.</p><label>Электронная почта<input id="authEmail" type="email" placeholder="name@example.com" required /></label><button class="btn btn-primary full" id="authSubmit" type="submit">Получить ссылку для входа</button><p class="form-message" id="authMessage"></p></form></dialog>
+  <dialog id="authDialog" class="modal">
+  <form class="modal-shell" id="authForm">
+    <button class="modal-close" type="button" data-close="authDialog" aria-label="Закрыть">×</button>
+
+    <div class="eyebrow dark">ЛИЧНЫЙ КАБИНЕТ</div>
+    <h2 id="authTitle">Вход в аккаунт</h2>
+    <p class="modal-sub" id="authSubtitle">Введите логин и пароль.</p>
+
+    <label>Логин
+      <input id="authUsername" type="text" placeholder="Ваш логин" minlength="3" maxlength="30" required />
+    </label>
+
+    <label>Пароль
+      <input id="authPassword" type="password" placeholder="Не менее 8 символов" minlength="8" required />
+    </label>
+
+    <button class="btn btn-primary full" id="authSubmit" type="submit">Войти</button>
+
+    <button class="btn full" id="authModeToggle" type="button">Нет аккаунта? Зарегистрироваться</button>
+
+    <p class="form-message" id="authMessage"></p>
+  </form>
+</dialog>
 
   <dialog id="postDialog" class="modal"><form class="modal-shell" id="postForm"><button type="button" class="modal-close" data-close="postDialog">×</button><div class="eyebrow dark">НОВОЕ ПРЕДЛОЖЕНИЕ</div><h2>Разместить объявление</h2><p class="modal-sub">После отправки объявление поступит на проверку модератору.</p>
     <label>Заголовок<input id="postTitle" maxlength="90" required placeholder="Например, продаю автомобиль" /></label>
