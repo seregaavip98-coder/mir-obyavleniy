@@ -17,7 +17,6 @@
     const { data } = await db.auth.getSession(); user = data.session?.user || null;
     if (user) {
       const p = await db.from('profiles').select('display_name,is_admin').eq('id', user.id).maybeSingle();
-      notify('Профиль: ' + JSON.stringify(p.data) + ' Ошибка: ' + (p.error?.message || 'нет'));
 isAdmin = p.data?.is_admin === true;
 console.log('Права администратора:', isAdmin);
       $('loginBtn').textContent = isAdmin ? 'АДМИНИСТРАТОР' : 'Мой профиль';
