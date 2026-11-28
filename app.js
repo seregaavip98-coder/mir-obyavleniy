@@ -20,6 +20,7 @@
       console.log('Профиль администратора:', p.data, p.error);
 isAdmin = p.data?.is_admin === true;
 console.log('Права администратора:', isAdmin);
+      $('loginBtn').textContent = isAdmin ? 'АДМИНИСТРАТОР' : 'Мой профиль';
       const f = await db.from('favorites').select('listing_id').eq('user_id', user.id);
       favorites = new Set((f.data || []).map(x=>x.listing_id));
     } else { isAdmin = false; favorites = new Set(); }
