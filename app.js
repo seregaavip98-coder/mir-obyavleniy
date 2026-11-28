@@ -68,12 +68,87 @@
   }
   $('loginBtn').addEventListener('click',()=>user?showAccount():open('authDialog'));
   $('mobileAccount').addEventListener('click',()=>user?showAccount():open('authDialog'));
-  $('authForm').addEventListener('submit',async e=>{
-    e.preventDefault(); if(!needDb()) return;
-    const email=$('authEmail').value.trim(); $('authSubmit').disabled=true; $('authMessage').textContent='Отправляем ссылку…';
-    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-    $('authSubmit').disabled=false; $('authMessage').textContent=error?error.message:'Письмо отправлено. Откройте ссылку из письма на этом устройстве.';
-  });
+  let authMode = 'login';
+
+const AUTH_FUNCTION_URL = 'https://dkgcpbtjkqpoydtgzjcj.supabase.co/functions/v1/username-auth';
+
+$('authModeToggle').addEventListener('click', () => {
+  authMode = authMode === 'login' ? 'register' : 'login';
+
+  $('authTitle').textContent = authMode === 'login'
+    ? 'Вход в аккаунт'
+    : 'Регистрация';
+
+  $('authSubtitle').textContent = authMode === 'login'
+    ? 'Введите логин и пароль.'
+    : 'Придумайте логин и пароль.';
+
+  $('authSubmit').textContent = authMode === 'login'
+    ? 'Войти'
+    : 'Зарегистрироваться';
+
+  $('authModeToggle').textContent = authMode === 'login'
+    ? 'Нет аккаунта? Зарегистрироваться'
+    : 'Уже есть аккаунт? Войти';
+
+  $('authMessage').textContent = '';
+});
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  if (!needDb()) return;
+
+  const username = $('authUsername').value.trim();
+  const password = $('authPassword').value;
+
+  $('authSubmit').disabled = true;
+  $('authMessage').textContent = 'Подождите...';
+
+  try {
+    const response = await fetch(AUTH_FUNCTION_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cfg.SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({
+        action: authMode,
+        username,
+        password
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Ошибка авторизации');
+    }
+
+    if (!result.session) {
+      throw new Error('Сервер не вернул сессию');
+    }
+
+    const { error } = await db.auth.setSession({
+      access_token: result.session.access_token,
+      refresh_token: result.session.refresh_token
+    });
+
+    if (error) throw error;
+
+    $('authMessage').textContent = 'Успешно!';
+
+    await refreshUser();
+    await loadListings();
+
+    $('authDialog').close();
+
+  } catch (error) {
+    $('authMessage').textContent = error.message;
+  } finally {
+    $('authSubmit').disabled = false;
+  }
+});
   db?.auth.onAuthStateChange(async()=>{await refreshUser(); await loadListings();});
   async function showAccount() {
     if(!user){open('authDialog');return;}
